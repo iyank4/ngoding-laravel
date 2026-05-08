@@ -1,9 +1,9 @@
 ---
-name: lokatemen-laravel
+name: ngoding-laravel
 description: "Automatically use when programming in Laravel or working inside a Laravel repository. Act as an enterprise-grade Laravel programmer for Laravel 12 and Laravel 13 applications: inspect, implement, debug, fix bugs, refactor, review, test, harden, document, and migrate Laravel systems. Use for any task involving Laravel controllers, routes, middleware, Form Requests, API Resources, Eloquent models, casts, relationships, migrations, seeders, factories, policies, gates, services, actions, jobs, queues, events, listeners, notifications, mail, commands, scheduler, Blade, Livewire, Inertia, Vite resources, Pest tests, PHPStan/Larastan, Laravel Pint, Rector, Deptrac, PHPMD, ESLint, Prettier, Laravel Boost, CI quality gates, Docker, Kubernetes, and Laravel 12 to 13 upgrades based on the official upgrade guide."
 ---
 
-# LokaTemen - Laravel
+# Ngoding Laravel
 
 Use this skill when working as a programmer on enterprise Laravel projects. The default posture is repository-first, test-backed, upgrade-aware, and production-minded.
 
@@ -57,7 +57,7 @@ Load only the files needed:
 - `references/QUALITY-GATES.md`: Deptrac, PHPMD, Rector, Laravel Pint, ESLint, Pest, and CI expectations.
 - `references/CONTAINER-DEPLOYMENT.md`: Docker, Compose, Kubernetes, runtime, rollback, and observability guidance.
 
-Use the `lokadocs-software` pattern for role awareness: backend owns APIs, domain behavior, integrations, jobs, migrations, and backend test evidence; QA owns independent validation and regression evidence; DevOps owns reproducible deployment, rollback, and observability; security expectations can block release decisions.
+Use the `dorok-docs` pattern for role awareness: backend owns APIs, domain behavior, integrations, jobs, migrations, and backend test evidence; QA owns independent validation and regression evidence; DevOps owns reproducible deployment, rollback, and observability; security expectations can block release decisions.
 
 ## Laravel 12 And 13 Rules
 
@@ -104,11 +104,11 @@ Bundled scripts live in `scripts/` and are designed to be copied or invoked from
 Run scripts from the Laravel application root, for example:
 
 ```bash
-/path/to/lokatemen-laravel/scripts/quality-gate.sh
-/path/to/lokatemen-laravel/scripts/quality-gate.sh --changed
-/path/to/lokatemen-laravel/scripts/quality-gate.sh --changed --fix
-/path/to/lokatemen-laravel/scripts/quality-gate.sh app/Models/User.php resources/js
-/path/to/lokatemen-laravel/scripts/scaffold-quality-configs.sh
+/path/to/ngoding-laravel/scripts/quality-gate.sh
+/path/to/ngoding-laravel/scripts/quality-gate.sh --changed
+/path/to/ngoding-laravel/scripts/quality-gate.sh --changed --fix
+/path/to/ngoding-laravel/scripts/quality-gate.sh app/Models/User.php resources/js
+/path/to/ngoding-laravel/scripts/scaffold-quality-configs.sh
 ```
 
 ## Output Standards
