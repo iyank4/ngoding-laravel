@@ -1,0 +1,12 @@
+.DS_Store
+.aionrs/
+*.log
+*.tmp
+node_modules/
+vendor/
+.env
+.env.*
+!.env.example
+reports/
+coverage/
+.phpunit.result.cache

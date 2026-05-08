@@ -1,0 +1,7 @@
+interface:
+  display_name: "LokaTemen - Laravel"
+  short_description: "Build and upgrade enterprise Laravel apps"
+  default_prompt: "Use $lokatemen-laravel to implement, review, test, or upgrade an enterprise Laravel application."
+
+policy:
+  allow_implicit_invocation: true

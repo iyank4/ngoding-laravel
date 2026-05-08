@@ -1,0 +1,12 @@
+.git/
+.aionrs/
+.DS_Store
+*.log
+*.tmp
+node_modules/
+vendor/
+.env
+.env.*
+reports/
+coverage/
+.phpunit.result.cache
