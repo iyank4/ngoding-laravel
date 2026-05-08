@@ -1,6 +1,8 @@
 ---
 name: ngoding-laravel
 description: "Automatically use when programming in Laravel or working inside a Laravel repository. Act as an enterprise-grade Laravel programmer for Laravel 12 and Laravel 13 applications: inspect, implement, debug, fix bugs, refactor, review, test, harden, document, and migrate Laravel systems. Use for any task involving Laravel controllers, routes, middleware, Form Requests, API Resources, Eloquent models, casts, relationships, migrations, seeders, factories, policies, gates, services, actions, jobs, queues, events, listeners, notifications, mail, commands, scheduler, Blade, Livewire, Inertia, Vite resources, Pest tests, PHPStan/Larastan, Laravel Pint, Rector, Deptrac, PHPMD, ESLint, Prettier, Laravel Boost, CI quality gates, Docker, Kubernetes, and Laravel 12 to 13 upgrades based on the official upgrade guide."
+metadata:
+  version: 0.0.1
 ---
 
 # Ngoding Laravel
