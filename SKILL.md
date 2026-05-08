@@ -1,11 +1,24 @@
 ---
 name: lokatemen-laravel
-description: "Act as an enterprise-grade Laravel programmer for Laravel 12 and Laravel 13 applications: inspect, implement, refactor, review, test, harden, document, and migrate Laravel systems, including Laravel 12 to 13 upgrades based on the official upgrade guide. Use for backend development, API and domain work, Eloquent and database changes, queues, jobs, events, policies, security, Laravel Boost-assisted development, Deptrac architecture checks, PHPMD maintainability checks, Rector modernization, Laravel Pint formatting, ESLint frontend linting, Pest tests, CI quality gates, and Docker or Kubernetes deployment recommendations."
+description: "Automatically use when programming in Laravel or working inside a Laravel repository. Act as an enterprise-grade Laravel programmer for Laravel 12 and Laravel 13 applications: inspect, implement, debug, fix bugs, refactor, review, test, harden, document, and migrate Laravel systems. Use for any task involving Laravel controllers, routes, middleware, Form Requests, API Resources, Eloquent models, casts, relationships, migrations, seeders, factories, policies, gates, services, actions, jobs, queues, events, listeners, notifications, mail, commands, scheduler, Blade, Livewire, Inertia, Vite resources, Pest tests, PHPStan/Larastan, Laravel Pint, Rector, Deptrac, PHPMD, ESLint, Prettier, Laravel Boost, CI quality gates, Docker, Kubernetes, and Laravel 12 to 13 upgrades based on the official upgrade guide."
 ---
 
 # LokaTemen - Laravel
 
 Use this skill when working as a programmer on enterprise Laravel projects. The default posture is repository-first, test-backed, upgrade-aware, and production-minded.
+
+## Activation Scope
+
+Use this skill automatically whenever the target repository or task is Laravel-related, including:
+
+- repository evidence: `artisan`, `laravel/framework`, `app/Http`, `routes/web.php`, `routes/api.php`, `database/migrations`, `resources/views`, `resources/js`, `vite.config.*`, `tests/Pest.php`, or Laravel package names in `composer.json`;
+- programming tasks: implement features, fix bugs, refactor, review code, write tests, create migrations, update models, tune queries, add routes/controllers/requests/resources, work on jobs/events/listeners, or change auth, validation, queues, scheduler, cache, storage, mail, notifications, or integrations;
+- frontend tasks inside Laravel apps: Blade, Livewire, Inertia, Vue/React resources, Vite, ESLint, Prettier, asset build, and route/API contract alignment;
+- QA and tooling tasks: Laravel Boost, Pest, PHPStan/Larastan, Pint, Rector, Deptrac, PHPMD, ESLint, Prettier, CI/CD quality gates, and minimal config scaffolding;
+- operations tasks: Docker, Compose, Kubernetes, deployment runbooks, queue workers, scheduler, logs, observability, rollback, and release checks;
+- upgrade tasks: Laravel 12, Laravel 13, dependency compatibility, and Laravel 12 to 13 migration.
+
+If the repository is Laravel but the user asks a narrow non-code question, keep the skill guidance lightweight and load only the relevant reference.
 
 ## Operating Model
 
