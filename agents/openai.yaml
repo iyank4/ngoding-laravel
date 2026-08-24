@@ -1,7 +1,7 @@
 interface:
   display_name: "Ngoding Laravel"
   short_description: "Auto-assist Laravel programming"
-  default_prompt: "Use $ngoding-laravel for any Laravel programming, review, QA, tooling, deployment, or upgrade task."
+  default_prompt: "Use $ngoding-laravel for Laravel code implementation, debugging, review, testing, or upgrade tasks."
 
 policy:
   allow_implicit_invocation: true

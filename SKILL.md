@@ -1,8 +1,8 @@
 ---
 name: ngoding-laravel
-description: "Automatically use when programming in Laravel or working inside a Laravel repository. Act as an enterprise-grade Laravel programmer for Laravel 12 and Laravel 13 applications: inspect, implement, debug, fix bugs, refactor, review, test, harden, document, and migrate Laravel systems. Use for any task involving Laravel controllers, routes, middleware, Form Requests, API Resources, Eloquent models, casts, relationships, migrations, seeders, factories, policies, gates, services, actions, jobs, queues, events, listeners, notifications, mail, commands, scheduler, Blade, Livewire, Inertia, Vite resources, Pest tests, PHPStan/Larastan, Laravel Pint, Rector, Deptrac, PHPMD, ESLint, Prettier, Laravel Boost, CI quality gates, Docker, Kubernetes, and Laravel 12 to 13 upgrades based on the official upgrade guide."
+description: "Use when implementing, debugging, refactoring, reviewing, testing, or upgrading Laravel application code, including PHP, Blade, Livewire, Inertia, Vue/React resources, routes, models, migrations, queues, APIs, and Laravel-specific QA configuration. Use for code-centered Laravel repository work; do not auto-activate for standalone documentation, generic DevOps, or non-Laravel tasks."
 metadata:
-  version: 0.0.1
+  version: 0.0.2
 ---
 
 # Ngoding Laravel
@@ -11,16 +11,14 @@ Use this skill when working as a programmer on enterprise Laravel projects. The 
 
 ## Activation Scope
 
-Use this skill automatically whenever the target repository or task is Laravel-related, including:
+Automatic invocation is limited to code-centered Laravel work. Activate when the user asks to change, diagnose, review, test, or upgrade Laravel application code and the repository shows Laravel evidence such as:
 
-- repository evidence: `artisan`, `laravel/framework`, `app/Http`, `routes/web.php`, `routes/api.php`, `database/migrations`, `resources/views`, `resources/js`, `vite.config.*`, `tests/Pest.php`, or Laravel package names in `composer.json`;
-- programming tasks: implement features, fix bugs, refactor, review code, write tests, create migrations, update models, tune queries, add routes/controllers/requests/resources, work on jobs/events/listeners, or change auth, validation, queues, scheduler, cache, storage, mail, notifications, or integrations;
-- frontend tasks inside Laravel apps: Blade, Livewire, Inertia, Vue/React resources, Vite, ESLint, Prettier, asset build, and route/API contract alignment;
-- QA and tooling tasks: Laravel Boost, Pest, PHPStan/Larastan, Pint, Rector, Deptrac, PHPMD, ESLint, Prettier, CI/CD quality gates, and minimal config scaffolding;
-- operations tasks: Docker, Compose, Kubernetes, deployment runbooks, queue workers, scheduler, logs, observability, rollback, and release checks;
-- upgrade tasks: Laravel 12, Laravel 13, dependency compatibility, and Laravel 12 to 13 migration.
+- repository evidence may include `artisan`, `laravel/framework`, `app/Http`, `routes/web.php`, `routes/api.php`, `database/migrations`, `resources/views`, `resources/js`, `vite.config.*`, `tests/Pest.php`, or Laravel package names in `composer.json`;
+- programming work may include features, bug fixes, refactoring, code review, tests, migrations, models, queries, routes, controllers, requests, resources, jobs, events, listeners, auth, validation, queues, scheduler, cache, storage, mail, notifications, or integrations;
+- Laravel frontend or QA work may include Blade, Livewire, Inertia, Vue/React resources, Vite, Pest, PHPStan/Larastan, Pint, Rector, Deptrac, PHPMD, ESLint, Prettier, CI quality gates, or Laravel-specific configuration;
+- Laravel upgrade work may include dependency compatibility, Laravel 12, Laravel 13, or a Laravel 12 to 13 migration.
 
-If the repository is Laravel but the user asks a narrow non-code question, keep the skill guidance lightweight and load only the relevant reference.
+Do not auto-activate solely because a repository contains Laravel. Do not auto-activate for standalone documentation, generic deployment or infrastructure work, general project planning, or unrelated package/tooling work unless the request also requires Laravel code-specific decisions.
 
 ## Operating Model
 
@@ -28,6 +26,7 @@ If the repository is Laravel but the user asks a narrow non-code question, keep 
    - `composer.json`, `composer.lock`, `artisan`, `.env.example`, `config/`, `routes/`, `app/`, `database/`, `tests/`, `package.json`, CI files, Docker/Kubernetes files, and existing docs.
    - Detect Laravel version from `composer.lock`, `composer show laravel/framework`, or `composer.json`.
    - Detect local conventions before applying framework defaults.
+   - Treat explicit user instructions and project instructions as authoritative when they differ from defaults in this skill.
 2. Prefer Laravel-native design:
    - controllers stay thin;
    - business rules live in services, actions, jobs, policies, domain classes, or application-specific patterns already present;
@@ -38,6 +37,7 @@ If the repository is Laravel but the user asks a narrow non-code question, keep 
    - install: `composer require laravel/boost --dev` then `php artisan boost:install`;
    - use Boost documentation search, application info, routes, config, logs, database schema, Tinker, and test generation tools when the agent environment exposes them;
    - for Laravel 12 to 13 upgrades, use Boost's guided upgrade support and the official upgrade guide.
+   - do not install Boost or other dependencies automatically; obtain explicit approval before changing dependency manifests or lockfiles.
 4. Keep changes scoped and reversible:
    - do not rewrite unrelated architecture;
    - preserve public API behavior unless the task explicitly changes it;
@@ -49,6 +49,7 @@ If the repository is Laravel but the user asks a narrow non-code question, keep 
    - scaffold conservative starter configs first;
    - tune rules to actual architecture after inspecting the repository;
    - avoid weakening gates just to make failures disappear.
+   - treat scaffolding, `--fix`, and overwrite operations as opt-in mutations; explain the affected files and obtain approval before running them.
 
 ## Reference Loading
 
@@ -59,7 +60,8 @@ Load only the files needed:
 - `references/QUALITY-GATES.md`: Deptrac, PHPMD, Rector, Laravel Pint, ESLint, Pest, and CI expectations.
 - `references/CONTAINER-DEPLOYMENT.md`: Docker, Compose, Kubernetes, runtime, rollback, and observability guidance.
 
-Use the `dorok-docs` pattern for role awareness: backend owns APIs, domain behavior, integrations, jobs, migrations, and backend test evidence; QA owns independent validation and regression evidence; DevOps owns reproducible deployment, rollback, and observability; security expectations can block release decisions.
+Keep ownership and evidence explicit: backend work covers APIs, domain behavior, integrations, jobs, migrations, and backend test evidence; QA work covers independent validation and regression evidence; operations work covers reproducible deployment, rollback, and observability.
+Security expectations can block release decisions.
 
 ## Laravel 12 And 13 Rules
 
@@ -98,9 +100,9 @@ After implementation:
 
 Bundled scripts live in `scripts/` and are designed to be copied or invoked from a Laravel project root:
 
-- `scripts/install-quality-tools.sh`: install recommended dev QA tools.
+- `scripts/install-quality-tools.sh`: install recommended dev QA tools after explicit approval.
 - `scripts/scaffold-quality-configs.sh`: create missing minimal configs for Deptrac, PHPMD, PHPStan/Larastan, Rector, Pint, ESLint, and Prettier.
-- `scripts/quality-gate.sh`: run Composer validation, Rector, Pint, Pest, PHPStan, Deptrac, PHPMD, Prettier, and ESLint. Supports full, changed-file, target-specific, check-only, and `--fix` modes.
+- `scripts/quality-gate.sh`: run Composer validation, Rector, Pint, Pest, PHPStan, Deptrac, PHPMD, Prettier, and ESLint. Supports full, changed-file, target-specific, check-only, and opt-in `--fix` modes.
 - `scripts/laravel-12-to-13-preflight.sh`: inspect a Laravel 12 app before upgrading to Laravel 13.
 
 Run scripts from the Laravel application root, for example:
