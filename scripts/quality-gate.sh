@@ -135,7 +135,7 @@ is_php_source_path() {
 has_files_matching() {
   local dir="$1"
   shift
-  find "$dir" -type f "$@" -print -quit 2>/dev/null | grep -q .
+  grep -q . < <(find "$dir" -type f "$@" -print -quit 2>/dev/null)
 }
 
 collect_changed_targets() {
